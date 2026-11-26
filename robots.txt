@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://milktea-fukuoka.com/sitemap.xml
