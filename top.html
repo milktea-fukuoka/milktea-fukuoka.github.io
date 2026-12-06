@@ -132,6 +132,7 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
     <div style="display: flex; flex-wrap: wrap; gap: 10px 28px; border-top: 1px solid #1F1D1B; border-bottom: 1px solid #DDD2C2; padding: 18px 0">
       <span style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: 17px; color: #8A7458">News</span>
       <div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 300px; font-size: 14px; line-height: 1.8">
+        <span><span style="color: #6E5A43; margin-right: 12px">2026.12.04</span><a href="price.html">リラクゼーションだけの「ラブケアコース」が加わりました。エステルームでのご利用もできます。</a></span>
         <span><span style="color: #6E5A43; margin-right: 12px">2026.11.29</span><a href="price.html">デートコースに150分・180分が加わりました。指名料のご案内も更新しました。</a></span>
         <span><span style="color: #6E5A43; margin-right: 12px">2026.11</span><a href="cast.html">オープニングメンバー、続々と面接・研修中です。デビューをお楽しみに。</a></span>
         <span><span style="color: #6E5A43; margin-right: 12px">2026.11</span>2026年冬、福岡にオープンします。先行予約・お問い合わせはLINEで受付中です。</span>
@@ -489,10 +490,11 @@ class Component extends DCLogic {
       cast: cast,
       priceGroups: [
         { name: 'スイートコース', desc: 'カウンセリング＋性感トリートメント', items: [{ time: '90分', price: '15,000円' }, { time: '120分', price: '22,000円' }, { time: '150分', price: '27,000円' }, { time: '180分', price: '32,000円' }] },
+        { name: 'ラブケアコース', desc: 'オイルトリートメントで、ほっと癒やされる時間（性的なサービスはありません）', items: [{ time: '60分', price: '8,000円' }, { time: '90分', price: '11,000円' }, { time: '120分', price: '14,000円' }] },
         { name: 'デートコース', desc: 'お食事やお散歩を、デートのように（施術なし）', items: [{ time: '90分', price: '8,000円' }, { time: '120分', price: '10,000円' }, { time: '150分', price: '12,500円' }, { time: '180分', price: '15,000円' }] },
         { name: 'お電話コース', desc: 'まずは声だけで。はじめての方に', items: [{ time: '30分', price: '初回3,000円／通常4,000円' }] }
       ],
-      courseOptions: ['スイート 90分', 'スイート 120分', 'スイート 150分', 'スイート 180分', 'デート 90分', 'デート 120分', 'デート 150分', 'デート 180分', 'お電話 30分'],
+      courseOptions: ['スイート 90分', 'スイート 120分', 'スイート 150分', 'スイート 180分', 'ラブケア 60分', 'ラブケア 90分', 'ラブケア 120分', 'デート 90分', 'デート 120分', 'デート 150分', 'デート 180分', 'お電話 30分'],
       reviews: [1, 2, 3],
       faqs: [
         { q: '女風（女性用風俗）がはじめてでも大丈夫ですか？', a: 'はい、はじめての方がほとんどです。ご予約の前に、女性スタッフがご希望や不安なことをうかがいます。当日もはじめにお話ししてから始めるので、安心してください。' },
