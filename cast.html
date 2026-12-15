@@ -105,11 +105,12 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
         <button type="button" onClick="{{c.pick}}" style="font: inherit; color: #1F1D1B; background: transparent; border: none; padding: 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
           <div style="width: 100%; aspect-ratio: 3 / 4; background: #E8DFD2; position: relative; display: flex; align-items: center; justify-content: center">
             <span style="display: flex; flex-direction: column; align-items: center; gap: 5px; color: #B9A487"><svg width="22" height="19" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M5 10h15v3.5a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7z"/><path d="M20 11.5h1.8a2.6 2.6 0 0 1 0 5.2H19"/><path d="M3 22.6h21"/><path d="M10.5 2.2c-1 1.2 1 2.2 0 3.6M14.5 1.4c-1 1.2 1 2.2 0 3.6"/></svg><span style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: 12px; color: #6E5A43">Coming soon</span></span>
+            <template data-if="{{c.hasImg}}"><img src="{{c.img}}" alt="{{c.name}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></template>
             <template data-if="{{c.isNew}}"><span style="position: absolute; top: 0; left: 0; background: #1F1D1B; color: #F7F4EF; font-size: 11px; padding: 2px 7px">新人</span></template>
             <template data-if="{{c.today}}"><span style="position: absolute; bottom: 0; right: 0; background: #F7F4EF; color: #1F1D1B; font-size: 10px; padding: 2px 6px; border: 1px solid #CDB89A">本日出勤</span></template>
           </div>
           <span style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 6px"><strong style="font-weight: 500; font-size: 14px">{{c.name}}</strong><span style="font-size: 11px; color: #6E5A43">{{c.age}}</span></span>
-          <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{c.fColor}}; border: 1px solid #BFB2A2; flex-shrink: 0"></span>{{c.fName}}</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{c.fColor}}; border: 1px solid #BFB2A2; flex-shrink: 0"></span><template data-if="{{c.hasF2}}"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{c.f2Color}}; border: 1px solid #BFB2A2; flex-shrink: 0; margin-left: -3px"></span></template>{{c.fName}}</span>
         </button>
       </template>
     </div>
@@ -125,7 +126,7 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
         <div style="position: relative; padding: 16px 0 6px">
           <div class="mt-slider" style="display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 16px; height: min(38vh, 300px)">
             <template data-for="{{sel.photos}}" data-as="ph">
-              <div style="flex: 0 0 auto; height: 100%; aspect-ratio: 3 / 4; scroll-snap-align: center; background: {{ph.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #B9A487"><svg width="36" height="31" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M5 10h15v3.5a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7z"/><path d="M20 11.5h1.8a2.6 2.6 0 0 1 0 5.2H19"/><path d="M3 22.6h21"/><path d="M10.5 2.2c-1 1.2 1 2.2 0 3.6M14.5 1.4c-1 1.2 1 2.2 0 3.6"/></svg><span style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: 15px; color: #6E5A43">Photo {{ph.no}}</span></div>
+              <div style="flex: 0 0 auto; height: 100%; aspect-ratio: 3 / 4; scroll-snap-align: center; position: relative; overflow: hidden; background: {{ph.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #B9A487"><svg width="36" height="31" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M5 10h15v3.5a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7z"/><path d="M20 11.5h1.8a2.6 2.6 0 0 1 0 5.2H19"/><path d="M3 22.6h21"/><path d="M10.5 2.2c-1 1.2 1 2.2 0 3.6M14.5 1.4c-1 1.2 1 2.2 0 3.6"/></svg><span style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: 15px; color: #6E5A43">Photo {{ph.no}}</span><template data-if="{{ph.hasImg}}"><img src="{{ph.img}}" alt="{{sel.name}}の写真{{ph.no}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></template></div>
             </template>
           </div>
           <button type="button" onClick="{{prevPhoto}}" aria-label="前の写真" style="position: absolute; left: 4px; top: calc(50% + 5px); transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(247,244,239,.85); color: #1F1D1B; font-size: 18px; cursor: pointer">‹</button>
@@ -134,7 +135,7 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
         </div>
         <div style="padding: 8px 18px 20px; display: flex; flex-direction: column; gap: 8px">
           <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><strong style="font-size: 24px; font-weight: 400; font-family: 'DM Serif Display', serif">{{sel.name}}</strong><span style="font-size: 14px; color: #6E5A43">{{sel.age}}・{{sel.height}}</span><template data-if="{{sel.isNew}}"><span style="background: #1F1D1B; color: #F7F4EF; font-size: 11px; padding: 2px 8px">新人</span></template></div>
-          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{sel.fColor}}; border: 1px solid #BFB2A2"></span>{{sel.fName}}　<span style="color: #6E5A43">{{sel.fShort}}</span></span>
+          <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{sel.fColor}}; border: 1px solid #BFB2A2"></span><template data-if="{{sel.hasF2}}"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{sel.f2Color}}; border: 1px solid #BFB2A2; margin-left: -4px"></span></template><span style="white-space: nowrap">{{sel.fName}}</span><span style="color: #6E5A43; flex-basis: 100%">{{sel.fShort}}</span></span>
           <p class="mf-txt">{{sel.pr}}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 6px"><template data-for="{{sel.tags}}" data-as="t"><span class="mf-tag" style="font-size: 12px; padding: 3px 10px">{{t}}</span></template></div>
           <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px">
@@ -151,6 +152,7 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
           </div>
           <div style="border-top: 1px solid #DDD2C2; display: flex; flex-direction: column">
             <div style="display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid #DDD2C2; font-size: 14px"><span style="color: #6E5A43; min-width: 72px">趣味</span><span>{{sel.hobby}}</span></div>
+            <template data-if="{{sel.hasGood}}"><div style="display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid #DDD2C2; font-size: 14px"><span style="color: #6E5A43; min-width: 72px">得意なこと</span><span>{{sel.good}}</span></div></template>
             <div style="display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid #DDD2C2; font-size: 14px"><span style="color: #6E5A43; min-width: 72px">タイプ</span><span>{{sel.fLong}}</span></div>
           </div>
           <template data-if="{{sel.hasExtra}}">
@@ -249,24 +251,26 @@ class Component extends DCLogic {
       var f = FK[(i * 3 + Math.floor(i / 5)) % 5];
       raw.push({ id: 'c' + i, n: INI.charAt(i) + (i >= 26 ? '2' : '') + '.', age: AGES[(i * 2 + 1) % 5], h: (168 + (i * 7) % 15) + 'cm', f: f, isNew: i % 4 === 0 || i < 3, today: i % 3 === 0, pr: PR[f][i % 3], tags: TAGS[f], hobby: HOBBY[i % 10] + '・' + HOBBY[(i + 4) % 10], days: DAYS[i % 6], photos: 3 + (i % 3), ig: i % 3 === 1 || i % 5 === 0, x: i % 4 === 2, reviews: i % 3 === 2 ? 0 : (i * 7) % 9 });
     }
-    var shown = raw.filter(function (x) { return st.flavor === 'all' || x.f === st.flavor; });
+    raw.unshift({ id: 'asuka', n: '明日香', en: 'Asuka', age: '24歳', h: '167cm', f: 'honey', f2: 'brandy', isNew: true, today: false, pr: 'はじめまして、明日香です。聞き上手で、明るい性格です。がんばっているあなたを甘く包みこむ時間も、ちょっと特別な夜も、どちらも大切にしています。デートプランを考えるのが得意なので、行きたい場所があれば一緒に楽しみましょう。', tags: ['聞き上手', '包容力', '明るい'], hobby: '筋トレ', good: 'デートプラン', days: '近日公開', photos: 3, img: 'images/cast-asuka-', ig: false, x: false, reviews: 0, off: true });
+    var shown = raw.filter(function (x) { return st.flavor === 'all' || x.f === st.flavor || x.f2 === st.flavor; });
     var sel = null; raw.forEach(function (x) { if (x.id === st.sel) sel = x; });
     function slide(dir) { try { var el = document.querySelector('.mt-slider'); if (el) el.scrollBy({ left: dir * (el.clientHeight * 0.75 + 8), behavior: 'smooth' }); } catch (e) {} }
     var flv = [{ id: 'all', name: 'すべて', color: '#FFFFFF' }].concat(FK.map(function (k) { return { id: k, name: FL[k].name, color: FL[k].color }; }));
-    var selV = { name: '', age: '', height: '', pr: '', tags: [], days: '', hobby: '', fName: '', fShort: '', fLong: '', fColor: '#fff', isNew: false, photos: [], photoCount: 0, reviews: 0, hasReviews: false, sns: [], hasExtra: false, week: [] };
+    var selV = { name: '', age: '', height: '', pr: '', tags: [], days: '', hobby: '', good: '', hasGood: false, hasF2: false, f2Color: '#fff', fName: '', fShort: '', fLong: '', fColor: '#fff', isNew: false, photos: [], photoCount: 0, reviews: 0, hasReviews: false, sns: [], hasExtra: false, week: [] };
     if (sel) {
       var sns = []; if (sel.ig) sns.push({ url: 'https://www.instagram.com/', label: 'Instagram', isIg: true, isX: false }); if (sel.x) sns.push({ url: 'https://x.com/', label: 'X', isIg: false, isX: true });
       var DOW = ['日', '月', '火', '水', '木', '金', '土']; var wk = []; var base = new Date();
-      for (var d = 0; d < 7; d++) { var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d); var on = (parseInt(sel.id.slice(1), 10) + d * 2 + dt.getDay()) % 3 !== 0; var dw = dt.getDay();
+      for (var d = 0; d < 7; d++) { var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d); var on = !sel.off && (parseInt(sel.id.slice(1), 10) + d * 2 + dt.getDay()) % 3 !== 0; var dw = dt.getDay();
         wk.push({ date: (dt.getMonth() + 1) + '/' + dt.getDate(), dow: d === 0 ? '今日' : DOW[dw], time: on ? ((parseInt(sel.id.slice(1), 10) + d) % 2 ? '19:00〜' : '20:30〜') : '—', bg: on ? '#FFFFFF' : 'transparent', timeColor: on ? '#1F1D1B' : '#BFB2A2', dayColor: dw === 0 ? '#B5533C' : (dw === 6 ? '#3E5C8A' : '#1F1D1B') }); }
-      var ph = []; for (var k = 1; k <= sel.photos; k++) ph.push({ no: k, bg: k % 2 ? '#E8DFD2' : '#EFE8DD' });
-      selV = { name: sel.n, age: sel.age, height: sel.h, pr: sel.pr, tags: sel.tags, days: sel.days, hobby: sel.hobby, fName: FL[sel.f].name, fShort: FL[sel.f].short, fLong: FL[sel.f].long, fColor: FL[sel.f].color, isNew: sel.isNew, photos: ph, photoCount: sel.photos, reviews: sel.reviews, hasReviews: sel.reviews > 0, sns: sns, hasExtra: sns.length > 0 || sel.reviews > 0, week: wk };
+      var ph = []; for (var k = 1; k <= sel.photos; k++) ph.push({ no: k, bg: k % 2 ? '#E8DFD2' : '#EFE8DD', hasImg: !!sel.img, img: sel.img ? sel.img + k + '.jpg' : '' });
+      var F2 = sel.f2 ? FL[sel.f2] : null;
+      selV = { name: sel.n, age: sel.age, height: sel.h, pr: sel.pr, tags: sel.tags, days: sel.days, hobby: sel.hobby, good: sel.good || '', hasGood: !!sel.good, hasF2: !!F2, f2Color: F2 ? F2.color : '#fff', fName: FL[sel.f].name + (F2 ? '・' + F2.name : ''), fShort: FL[sel.f].short + (F2 ? '／' + F2.short : ''), fLong: FL[sel.f].long + (F2 ? '　' + F2.long : ''), fColor: FL[sel.f].color, isNew: sel.isNew, photos: ph, photoCount: sel.photos, reviews: sel.reviews, hasReviews: sel.reviews > 0, sns: sns, hasExtra: sns.length > 0 || sel.reviews > 0, week: wk };
     }
     return {
       flavors: flv.map(function (f) { var on = st.flavor === f.id; return { name: f.name, color: f.color, on: on ? 'true' : 'false', bg: on ? '#1F1D1B' : 'transparent', fg: on ? '#F7F4EF' : '#1F1D1B', border: on ? '#1F1D1B' : '#CDB89A', pick: function () { self.setState({ flavor: f.id }); } }; }),
       flavorInfo: FK.map(function (k) { return FL[k]; }),
       countText: st.flavor === 'all' ? 'すべての味' : FL[st.flavor].name + 'のセラピスト',
-      list: shown.map(function (x) { var fl = FL[x.f]; return { name: x.n, age: x.age, isNew: x.isNew, today: x.today, fName: fl.name, fColor: fl.color, pick: function () { self.setState({ sel: x.id }); } }; }),
+      list: shown.map(function (x) { var fl = FL[x.f]; var f2 = x.f2 ? FL[x.f2] : null; return { name: x.n, age: x.age, isNew: x.isNew, today: x.today, hasImg: !!x.img, img: x.img ? x.img + '1.jpg' : '', hasF2: !!f2, f2Color: f2 ? f2.color : '#fff', fName: fl.name + (f2 ? '・' + f2.name : ''), fColor: fl.color, pick: function () { self.setState({ sel: x.id }); } }; }),
       hasSel: !!sel, sel: selV,
       close: function () { self.setState({ sel: null }); },
       prevPhoto: function () { slide(-1); }, nextPhoto: function () { slide(1); }
