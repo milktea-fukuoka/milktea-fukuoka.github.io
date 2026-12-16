@@ -178,7 +178,7 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
     </template>
     <div style="display: flex; justify-content: space-between; align-items: baseline"><h3 style="font-size: 17px; font-weight: 500; letter-spacing: .06em">今日会えるセラピスト<span style="font-size: 12px; font-weight: 400; color: #6E5A43; margin-left: 8px">※オープン後に毎日更新</span></h3><span style="font-size: 13px; color: #6E5A43">{{todayCount}}</span></div>
     <template data-if="{{todayEmpty}}">
-      <p style="font-size: 14px; line-height: 1.9; background: #fff; padding: 16px 18px">この時間は空きが少なめです。ほかの時間をえらぶか、LINEで「今日空いている人はいますか？」と聞いてみてください。</p>
+      <p style="font-size: 14px; line-height: 1.9; background: #fff; padding: 16px 18px">{{todayEmptyText}}</p>
     </template>
     <div class="mf-gc">
       <template data-for="{{todayList}}" data-as="c">
@@ -480,7 +480,7 @@ class Component extends DCLogic {
     ];
     raw.unshift({ id: 'asuka', h: '167cm', tags: ['聞き上手', '包容力', '明るい'], hobby: '筋トレ', good: 'デートプラン', days: '近日公開', photos: 2, imgs: ['images/cast-asuka-2.jpg', 'images/cast-asuka-3.jpg'], ig: false, x: false, reviews: 0, n: '明日香', age: '24歳', f: 'honey', f2: 'brandy', isNew: true, today: false, off: true, s: [], pr: 'はじめまして、明日香です。聞き上手で、明るい性格です。がんばっているあなたを甘く包みこむ時間も、ちょっと特別な夜も、どちらも大切にしています。デートプランを考えるのが得意なので、行きたい場所があれば一緒に楽しみましょう。' });
     raw.splice(1, 0, { id: 'asahi', h: '178cm', tags: ['優しい', '落ち着く', '謙虚'], hobby: '野球観戦・乗り鉄・空港の夜景を見ること', good: '密着して、お互いに楽しめる時間にすること', days: '近日公開', photos: 3, ig: false, x: false, reviews: 0, n: 'あさひ', age: '34歳', f: 'sugar', f2: 'bitter', fs: 'やさしい・落ち着いた大人', isNew: true, today: false, off: true, s: [], pr: '優しい手つきで、癒しの空間をお届けします。密着が好きなので、一緒に温まりましょう。たくさんお話ししたいです。癒しの時間をお届けしますので、楽しみにしていてください！' });
-    raw.forEach(function (x) { if (!CALK[x.id]) return; if (!calReady) { x.today = false; x.s = []; return; } var t = calToday(x.id); x.today = t.today; x.s = t.s; });
+    raw.forEach(function (x) { if (!CALK[x.id]) { x.today = false; return; } if (!calReady) { x.today = false; x.s = []; return; } var t = calToday(x.id); x.today = t.today; x.s = t.s; });
     var cast = raw.map(function (x, i) {
       var fl = FL[x.f]; var f2 = x.f2 ? FL[x.f2] : null;
       return { id: x.id, f: x.f, f2: x.f2 || '', isNew: x.isNew, today: x.today, s: x.s, name: x.n, age: x.age, pr: x.pr,
@@ -517,6 +517,7 @@ class Component extends DCLogic {
       moodText: mood ? mood.text : '',
       todayList: todayList,
       todayEmpty: todayList.length === 0,
+      todayEmptyText: !calReady ? '今日の出勤を読み込んでいます…' : (st.time === 'all' && !mood ? '今日の出勤状況は、LINEでお気軽にお問い合わせください♡' : 'この時間は空きが少なめです。ほかの時間をえらぶか、LINEで「今日空いている人はいますか？」と聞いてみてください。'),
       todayCount: st.time === 'all' ? '' : tl[st.time] + 'に会える人',
       flavors: flavorRows.map(function (f) { var on = st.flavor === f.id; return { name: f.name, short: f.short, long: f.long, color: f.color, on: on ? 'true' : 'false', bg: on ? '#FBF8F3' : 'transparent', mark: on ? 1 : 0, pick: function () { self.setState({ flavor: f.id }); } }; }),
       allList: allList,
