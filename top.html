@@ -353,8 +353,8 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
           <p class="mf-txt">{{sel.pr}}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 6px"><template data-for="{{sel.tags}}" data-as="t"><span class="mf-tag" style="font-size: 12px; padding: 3px 10px">{{t}}</span></template></div>
           <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px">
-            <span style="font-size: 12px; letter-spacing: .08em; color: #6E5A43">出勤予定（7日間）</span>
-            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px">
+            <span style="font-size: 12px; letter-spacing: .08em; color: #6E5A43">出勤予定（10日間）</span>
+            <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px">
               <template data-for="{{sel.week}}" data-as="w">
                 <div style="background: {{w.bg}}; border: 1px solid #E4DACB; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center">
                   <span style="font-size: 10px; color: {{w.dayColor}}">{{w.date}}</span>
@@ -410,6 +410,7 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { mood: null, time: 'all', flavor: 'all', picked: '', sent: false, sel: null }; }
   componentDidMount() {
+    this.loadCal();
     try {
       if (window.innerWidth > 900 || !('IntersectionObserver' in window)) return;
       var root = document.querySelector('.mf');
@@ -422,10 +423,36 @@ class Component extends DCLogic {
       this._io = io;
     } catch (err) {}
   }
+  loadCal() {
+    var self = this; var CALK = { asuka: { shift: '4384276a0d2b94b570a0836db81a70f32a70fb0881578e5187b78a175e7b4878@group.calendar.google.com', book: 'e687131d7463c2b6fd203342bdcba1e0d5e5a0e1e8399b3d5fa965c56cd23b3d@group.calendar.google.com' }, asahi: { shift: 'c4f0803e372ad853150e69373856488d97bb326ecd97e99c015c4cbee19ba1e2@group.calendar.google.com', book: '231875045d0acf15113833b196620a31696050eb5976e87568b5c84f36a5d70c@group.calendar.google.com' } };
+    try {
+      var base = new Date(); base.setHours(6, 0, 0, 0); if (new Date().getHours() < 6) base.setDate(base.getDate() - 1);
+      var end = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 10, 6, 0, 0);
+      var ids = []; Object.keys(CALK).forEach(function (k) { ids.push(CALK[k].shift, CALK[k].book); });
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; self.setState({ calState: 'err' }); } }, 12000);
+      fetch('https://www.googleapis.com/calendar/v3/freeBusy?key=AIzaSyDHZaqh5fIR4Dt16A2ckFFzanLah2fuMPg', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ timeMin: base.toISOString(), timeMax: end.toISOString(), timeZone: 'Asia/Tokyo', items: ids.map(function (id) { return { id: id }; }) }) })
+        .then(function (r) { if (!r.ok) throw new Error('fb'); return r.json(); })
+        .then(function (d) { if (done) return; done = true; clearTimeout(timer); self.setState({ cal: d.calendars || {}, calState: 'ok' }); })
+        .catch(function () { if (done) return; done = true; clearTimeout(timer); self.setState({ calState: 'err' }); });
+    } catch (e) { this.setState({ calState: 'err' }); }
+  }
   componentWillUnmount() { if (this._io) this._io.disconnect(); }
   renderVals() {
     var self = this;
     var st = this.state;
+    var CALK = { asuka: { shift: '4384276a0d2b94b570a0836db81a70f32a70fb0881578e5187b78a175e7b4878@group.calendar.google.com', book: 'e687131d7463c2b6fd203342bdcba1e0d5e5a0e1e8399b3d5fa965c56cd23b3d@group.calendar.google.com' }, asahi: { shift: 'c4f0803e372ad853150e69373856488d97bb326ecd97e99c015c4cbee19ba1e2@group.calendar.google.com', book: '231875045d0acf15113833b196620a31696050eb5976e87568b5c84f36a5d70c@group.calendar.google.com' } };
+    var calReady = st.calState === 'ok' || st.calState === 'err'; var calD = st.cal || {};
+    function cPad(n) { return (n < 10 ? '0' : '') + n; }
+    function cBlocks(cid) { return (calD[cid] && calD[cid].busy) || []; }
+    function cWin(dt) { var y = dt.getFullYear(), m = dt.getMonth(), dd = dt.getDate(); return [+new Date(y, m, dd, 6, 0, 0), +new Date(y, m, dd + 1, 6, 0, 0)]; }
+    function cClip(bs, w) { return bs.map(function (b) { return [Math.max(+new Date(b.start), w[0]), Math.min(+new Date(b.end), w[1])]; }).filter(function (a) { return a[0] < a[1]; }).sort(function (a, b) { return a[0] - b[0]; }); }
+    function cSub(sh, bk) { var out = []; sh.forEach(function (s) { var segs = [[s[0], s[1]]]; bk.forEach(function (b) { var nx = []; segs.forEach(function (g) { if (b[1] <= g[0] || b[0] >= g[1]) { nx.push(g); return; } if (b[0] > g[0]) nx.push([g[0], b[0]]); if (b[1] < g[1]) nx.push([b[1], g[1]]); }); segs = nx; }); out = out.concat(segs); }); return out; }
+    function cHm(t) { var x = new Date(t); return cPad(x.getHours()) + ':' + cPad(x.getMinutes()); }
+    function calDay(id, dt) { var c = CALK[id]; var w = cWin(dt); var sh = cClip(cBlocks(c.shift), w); if (!sh.length) return { on: false, free: [] }; var fr = cSub(sh, cClip(cBlocks(c.book), w)); return { on: true, full: fr.length === 0, start: cHm(sh[0][0]), free: fr }; }
+    function calToday(id) { var b0 = new Date(); if (b0.getHours() < 6) b0.setDate(b0.getDate() - 1); var y = b0.getFullYear(), m = b0.getMonth(), dd = b0.getDate(); var td = calDay(id, b0); var now = Date.now(); var fr = td.free.filter(function (f) { return f[1] > now + 30 * 60000; }); if (!fr.length) return { today: false, s: [] };
+      function has(h1, h2) { var a = +new Date(y, m, dd, h1), b = +new Date(y, m, dd, h2); return fr.some(function (f) { return f[0] < b && f[1] > a && b > now; }); }
+      var s = []; if (fr.some(function (f) { return f[0] <= now + 3600000; })) s.push('now'); if (has(17, 20)) s.push('eve'); if (has(20, 24)) s.push('night'); if (has(24, 26)) s.push('late'); return { today: true, s: s }; }
     var FL = {
       honey: { name: 'ハニー', color: '#E3B34C', short: 'あまあま・癒し系', long: 'とろけるような甘さ。たっぷり甘やかしてくれる。' },
       sugar: { name: 'シュガー', color: '#F2B8C6', short: 'かわいい・年下系', long: '素直でまっすぐ。人なつっこい年下系。' },
@@ -453,6 +480,7 @@ class Component extends DCLogic {
     ];
     raw.unshift({ id: 'asuka', h: '167cm', tags: ['聞き上手', '包容力', '明るい'], hobby: '筋トレ', good: 'デートプラン', days: '近日公開', photos: 2, imgs: ['images/cast-asuka-2.jpg', 'images/cast-asuka-3.jpg'], ig: false, x: false, reviews: 0, n: '明日香', age: '24歳', f: 'honey', f2: 'brandy', isNew: true, today: false, off: true, s: [], pr: 'はじめまして、明日香です。聞き上手で、明るい性格です。がんばっているあなたを甘く包みこむ時間も、ちょっと特別な夜も、どちらも大切にしています。デートプランを考えるのが得意なので、行きたい場所があれば一緒に楽しみましょう。' });
     raw.splice(1, 0, { id: 'asahi', h: '178cm', tags: ['優しい', '落ち着く', '謙虚'], hobby: '野球観戦・乗り鉄・空港の夜景を見ること', good: '密着して、お互いに楽しめる時間にすること', days: '近日公開', photos: 3, ig: false, x: false, reviews: 0, n: 'あさひ', age: '34歳', f: 'sugar', f2: 'bitter', fs: 'やさしい・落ち着いた大人', isNew: true, today: false, off: true, s: [], pr: '優しい手つきで、癒しの空間をお届けします。密着が好きなので、一緒に温まりましょう。たくさんお話ししたいです。癒しの時間をお届けしますので、楽しみにしていてください！' });
+    raw.forEach(function (x) { if (!CALK[x.id]) return; if (!calReady) { x.today = false; x.s = []; return; } var t = calToday(x.id); x.today = t.today; x.s = t.s; });
     var cast = raw.map(function (x, i) {
       var fl = FL[x.f]; var f2 = x.f2 ? FL[x.f2] : null;
       return { id: x.id, f: x.f, f2: x.f2 || '', isNew: x.isNew, today: x.today, s: x.s, name: x.n, age: x.age, pr: x.pr,
@@ -467,8 +495,8 @@ class Component extends DCLogic {
       var sns = []; if (selRaw.ig) sns.push({ url: 'https://www.instagram.com/', label: 'Instagram', isIg: true, isX: false }); if (selRaw.x) sns.push({ url: 'https://x.com/', label: 'X', isIg: false, isX: true });
       var ph = []; for (var k = 1; k <= selRaw.photos; k++) ph.push({ no: k, bg: k % 2 ? '#E8DFD2' : '#EFE8DD', hasImg: !!(selRaw.imgs || selRaw.img), img: selRaw.imgs ? selRaw.imgs[k - 1] : (selRaw.img ? selRaw.img + k + '.jpg' : '') });
       var DOW = ['日', '月', '火', '水', '木', '金', '土']; var wk = []; var base = new Date();
-      for (var d = 0; d < 7; d++) { var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d); var on = !selRaw.off && (selRaw.id.charCodeAt(0) + d * 2 + dt.getDay()) % 3 !== 0; var dw = dt.getDay();
-        wk.push({ date: (dt.getMonth() + 1) + '/' + dt.getDate(), dow: d === 0 ? '今日' : DOW[dw], time: on ? ((selRaw.id.charCodeAt(0) + d) % 2 ? '19:00〜' : '20:30〜') : '—', bg: on ? '#FFFFFF' : 'transparent', timeColor: on ? '#1F1D1B' : '#BFB2A2', dayColor: dw === 0 ? '#B5533C' : (dw === 6 ? '#3E5C8A' : '#1F1D1B') }); }
+      for (var d = 0; d < 10; d++) { var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d); var on = !selRaw.off && (selRaw.id.charCodeAt(0) + d * 2 + dt.getDay()) % 3 !== 0; var dw = dt.getDay(); var ci = (CALK[selRaw.id] && calReady) ? calDay(selRaw.id, dt) : null; var tt = null; if (CALK[selRaw.id]) { if (!calReady) { on = false; tt = '…'; } else if (!ci.on) { on = false; } else if (ci.full) { on = true; tt = '満予約'; } else { on = true; tt = ci.start + '〜'; } } 
+        wk.push({ date: (dt.getMonth() + 1) + '/' + dt.getDate(), dow: d === 0 ? '今日' : DOW[dw], time: tt ? tt : on ? ((selRaw.id.charCodeAt(0) + d) % 2 ? '19:00〜' : '20:30〜') : '—', bg: on ? '#FFFFFF' : 'transparent', timeColor: on ? '#1F1D1B' : '#BFB2A2', dayColor: dw === 0 ? '#B5533C' : (dw === 6 ? '#3E5C8A' : '#1F1D1B') }); }
       var sf = FL[selRaw.f]; var sf2 = selRaw.f2 ? FL[selRaw.f2] : null;
       selV = { name: selRaw.n, age: selRaw.age, height: selRaw.h, pr: selRaw.pr, tags: selRaw.tags, days: selRaw.days, hobby: selRaw.hobby, good: selRaw.good || '', hasGood: !!selRaw.good, hasF2: !!sf2, f2Color: sf2 ? sf2.color : '#fff', fName: sf.name + (sf2 ? '・' + sf2.name : ''), fShort: selRaw.fs || (sf.short + (sf2 ? '／' + sf2.short : '')), fLong: sf.long + (sf2 ? '　' + sf2.long : ''), fColor: sf.color, isNew: selRaw.isNew, photos: ph, photoCount: selRaw.photos, reviews: selRaw.reviews, hasReviews: selRaw.reviews > 0, sns: sns, hasExtra: sns.length > 0 || selRaw.reviews > 0, week: wk };
     }
