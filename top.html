@@ -451,11 +451,12 @@ class Component extends DCLogic {
       { id: 'f', h: '174cm', tags: ['素直', 'かわいい系', 'はじめての方歓迎'], hobby: '筋トレ・映画', days: '水・土 夕方〜', photos: 3, ig: false, x: false, reviews: 0, n: 'T.', age: '20代前半', f: 'sugar', isNew: true, today: true, s: ['eve'], pr: '素直でまっすぐな性格です。はじめての方も、緊張しなくて大丈夫。' },
       { id: 'g', h: '177cm', tags: ['包容力', '大人の余裕', '深夜OK'], hobby: '料理・お酒', days: '木・金 夜〜深夜', photos: 4, ig: true, x: false, reviews: 7, n: 'M.', age: '40代', f: 'bitter', isNew: true, today: true, s: ['late', 'night'], pr: '包容力には自信があります。何も考えず、身をゆだねてください。' }
     ];
-    raw.unshift({ id: 'asuka', h: '167cm', tags: ['聞き上手', '包容力', '明るい'], hobby: '筋トレ', good: 'デートプラン', days: '近日公開', photos: 3, img: 'images/cast-asuka-', ig: false, x: false, reviews: 0, n: '明日香', age: '24歳', f: 'honey', f2: 'brandy', isNew: true, today: false, off: true, s: [], pr: 'はじめまして、明日香です。聞き上手で、明るい性格です。がんばっているあなたを甘く包みこむ時間も、ちょっと特別な夜も、どちらも大切にしています。デートプランを考えるのが得意なので、行きたい場所があれば一緒に楽しみましょう。' });
+    raw.unshift({ id: 'asuka', h: '167cm', tags: ['聞き上手', '包容力', '明るい'], hobby: '筋トレ', good: 'デートプラン', days: '近日公開', photos: 2, imgs: ['images/cast-asuka-2.jpg', 'images/cast-asuka-3.jpg'], ig: false, x: false, reviews: 0, n: '明日香', age: '24歳', f: 'honey', f2: 'brandy', isNew: true, today: false, off: true, s: [], pr: 'はじめまして、明日香です。聞き上手で、明るい性格です。がんばっているあなたを甘く包みこむ時間も、ちょっと特別な夜も、どちらも大切にしています。デートプランを考えるのが得意なので、行きたい場所があれば一緒に楽しみましょう。' });
+    raw.splice(1, 0, { id: 'asahi', h: '178cm', tags: ['優しい', '落ち着く', '謙虚'], hobby: '野球観戦・乗り鉄・空港の夜景を見ること', good: '密着して、お互いに楽しめる時間にすること', days: '近日公開', photos: 3, ig: false, x: false, reviews: 0, n: 'あさひ', age: '34歳', f: 'sugar', f2: 'bitter', fs: 'やさしい・落ち着いた大人', isNew: true, today: false, off: true, s: [], pr: '優しい手つきで、癒しの空間をお届けします。密着が好きなので、一緒に温まりましょう。たくさんお話ししたいです。癒しの時間をお届けしますので、楽しみにしていてください！' });
     var cast = raw.map(function (x, i) {
       var fl = FL[x.f]; var f2 = x.f2 ? FL[x.f2] : null;
       return { id: x.id, f: x.f, f2: x.f2 || '', isNew: x.isNew, today: x.today, s: x.s, name: x.n, age: x.age, pr: x.pr,
-        hasImg: !!x.img, img: x.img ? x.img + '1.jpg' : '', hasF2: !!f2, f2Color: f2 ? f2.color : '#fff',
+        hasImg: !!(x.imgs || x.img), img: x.imgs ? x.imgs[0] : (x.img ? x.img + '1.jpg' : ''), hasF2: !!f2, f2Color: f2 ? f2.color : '#fff',
         fName: fl.name + (f2 ? '・' + f2.name : ''), fShort: fl.short, fColor: fl.color,
         slotText: '本日 ' + x.s.map(function (k) { return tl[k]; }).join('・') + ' OK',
         pick: function () { self.setState({ picked: x.id }); }, open: function () { self.setState({ sel: x.id }); } };
@@ -464,12 +465,12 @@ class Component extends DCLogic {
     var selV = { name: '', age: '', height: '', pr: '', tags: [], days: '', hobby: '', good: '', hasGood: false, hasF2: false, f2Color: '#fff', fName: '', fShort: '', fLong: '', fColor: '#fff', isNew: false, photos: [], photoCount: 0, reviews: 0, hasReviews: false, sns: [], hasExtra: false, week: [] };
     if (selRaw) {
       var sns = []; if (selRaw.ig) sns.push({ url: 'https://www.instagram.com/', label: 'Instagram', isIg: true, isX: false }); if (selRaw.x) sns.push({ url: 'https://x.com/', label: 'X', isIg: false, isX: true });
-      var ph = []; for (var k = 1; k <= selRaw.photos; k++) ph.push({ no: k, bg: k % 2 ? '#E8DFD2' : '#EFE8DD', hasImg: !!selRaw.img, img: selRaw.img ? selRaw.img + k + '.jpg' : '' });
+      var ph = []; for (var k = 1; k <= selRaw.photos; k++) ph.push({ no: k, bg: k % 2 ? '#E8DFD2' : '#EFE8DD', hasImg: !!(selRaw.imgs || selRaw.img), img: selRaw.imgs ? selRaw.imgs[k - 1] : (selRaw.img ? selRaw.img + k + '.jpg' : '') });
       var DOW = ['日', '月', '火', '水', '木', '金', '土']; var wk = []; var base = new Date();
       for (var d = 0; d < 7; d++) { var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d); var on = !selRaw.off && (selRaw.id.charCodeAt(0) + d * 2 + dt.getDay()) % 3 !== 0; var dw = dt.getDay();
         wk.push({ date: (dt.getMonth() + 1) + '/' + dt.getDate(), dow: d === 0 ? '今日' : DOW[dw], time: on ? ((selRaw.id.charCodeAt(0) + d) % 2 ? '19:00〜' : '20:30〜') : '—', bg: on ? '#FFFFFF' : 'transparent', timeColor: on ? '#1F1D1B' : '#BFB2A2', dayColor: dw === 0 ? '#B5533C' : (dw === 6 ? '#3E5C8A' : '#1F1D1B') }); }
       var sf = FL[selRaw.f]; var sf2 = selRaw.f2 ? FL[selRaw.f2] : null;
-      selV = { name: selRaw.n, age: selRaw.age, height: selRaw.h, pr: selRaw.pr, tags: selRaw.tags, days: selRaw.days, hobby: selRaw.hobby, good: selRaw.good || '', hasGood: !!selRaw.good, hasF2: !!sf2, f2Color: sf2 ? sf2.color : '#fff', fName: sf.name + (sf2 ? '・' + sf2.name : ''), fShort: sf.short + (sf2 ? '／' + sf2.short : ''), fLong: sf.long + (sf2 ? '　' + sf2.long : ''), fColor: sf.color, isNew: selRaw.isNew, photos: ph, photoCount: selRaw.photos, reviews: selRaw.reviews, hasReviews: selRaw.reviews > 0, sns: sns, hasExtra: sns.length > 0 || selRaw.reviews > 0, week: wk };
+      selV = { name: selRaw.n, age: selRaw.age, height: selRaw.h, pr: selRaw.pr, tags: selRaw.tags, days: selRaw.days, hobby: selRaw.hobby, good: selRaw.good || '', hasGood: !!selRaw.good, hasF2: !!sf2, f2Color: sf2 ? sf2.color : '#fff', fName: sf.name + (sf2 ? '・' + sf2.name : ''), fShort: selRaw.fs || (sf.short + (sf2 ? '／' + sf2.short : '')), fLong: sf.long + (sf2 ? '　' + sf2.long : ''), fColor: sf.color, isNew: selRaw.isNew, photos: ph, photoCount: selRaw.photos, reviews: selRaw.reviews, hasReviews: selRaw.reviews > 0, sns: sns, hasExtra: sns.length > 0 || selRaw.reviews > 0, week: wk };
     }
     function slide(dir) { try { var el = document.querySelector('.mt-slider'); if (el) el.scrollBy({ left: dir * (el.clientHeight * 0.75 + 8), behavior: 'smooth' }); } catch (e) {} }
     var mood = null; MOODS.forEach(function (m) { if (m.id === st.mood) mood = m; });
