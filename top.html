@@ -390,9 +390,10 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
           <template data-if="{{sel.hasExtra}}">
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px">
               <template data-for="{{sel.sns}}" data-as="sn">
-                <a href="{{sn.url}}" target="_blank" rel="noopener" aria-label="{{sn.label}}" style="width: 44px; height: 44px; border: 1px solid #1F1D1B; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: 'DM Serif Display', serif; font-size: 18px">
+                <a href="{{sn.url}}" target="_blank" rel="noopener" aria-label="{{sn.label}}" style="min-width: 44px; height: 44px; padding: 0 12px; gap: 8px; border: 1px solid #1F1D1B; color: #1F1D1B; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: 'DM Serif Display', serif; font-size: 18px">
                   <template data-if="{{sn.isIg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"></circle></svg></template>
                   <template data-if="{{sn.isX}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"></path></svg></template>
+                <span style="font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; letter-spacing: .02em">{{sn.handle}}</span>
                 </a>
               </template>
               <template data-if="{{sel.hasReviews}}">
@@ -512,7 +513,7 @@ class Component extends DCLogic {
       { id: 'g', h: '177cm', tags: ['包容力', '大人の余裕', '深夜OK'], hobby: '料理・お酒', days: '木・金 夜〜深夜', photos: 4, ig: true, x: false, reviews: 7, n: 'M.', age: '40代', f: 'bitter', isNew: true, today: true, s: ['late', 'night'], pr: '包容力には自信があります。何も考えず、身をゆだねてください。' }
     ];
     raw.unshift({ id: 'asuka', h: '167cm', tags: ['聞き上手', '包容力', '明るい'], hobby: '筋トレ', good: 'デートプラン', days: '近日公開', photos: 3, imgs: ['images/cast-asuka-new-1.jpg', 'images/cast-asuka-new-2.jpg', 'images/cast-asuka-new-3.jpg'], ig: false, x: false, reviews: 0, n: '明日香', age: '24歳', f: 'honey', f2: 'brandy', isNew: true, today: false, off: true, s: [], pr: 'はじめまして、明日香です。聞き上手で、明るい性格です。がんばっているあなたを甘く包みこむ時間も、ちょっと特別な夜も、どちらも大切にしています。デートプランを考えるのが得意なので、行きたい場所があれば一緒に楽しみましょう。' });
-    raw.splice(1, 0, { id: 'asahi', h: '178cm', tags: ['優しい', '落ち着く', '謙虚'], hobby: '野球観戦・乗り鉄・空港の夜景を見ること', good: '密着して、お互いに楽しめる時間にすること', days: '近日公開', photos: 2, imgs: ['images/cast-asahi-1.jpg', 'images/cast-asahi-2.jpg'], ig: false, x: false, reviews: 0, n: 'あさひ', age: '34歳', f: 'sugar', f2: 'bitter', fs: 'やさしい・落ち着いた大人', isNew: true, today: false, off: true, s: [], pr: '優しい手つきで、癒しの空間をお届けします。密着が好きなので、一緒に温まりましょう。たくさんお話ししたいです。癒しの時間をお届けしますので、楽しみにしていてください！' });
+    raw.splice(1, 0, { id: 'asahi', ig: 'asahi.milk_tea', h: '178cm', tags: ['優しい', '落ち着く', '謙虚'], hobby: '野球観戦・乗り鉄・空港の夜景を見ること', good: '密着して、お互いに楽しめる時間にすること', days: '近日公開', photos: 2, imgs: ['images/cast-asahi-1.jpg', 'images/cast-asahi-2.jpg'], x: false, reviews: 0, n: 'あさひ', age: '34歳', f: 'sugar', f2: 'bitter', fs: 'やさしい・落ち着いた大人', isNew: true, today: false, off: true, s: [], pr: '優しい手つきで、癒しの空間をお届けします。密着が好きなので、一緒に温まりましょう。たくさんお話ししたいです。癒しの時間をお届けしますので、楽しみにしていてください！' });
     raw.forEach(function (x) { if (!CALK[x.id]) { x.today = false; return; } if (!calReady) { x.today = false; x.s = []; return; } var t = calToday(x.id); x.today = t.today; x.s = t.s; });
     var cast = raw.map(function (x, i) {
       var fl = FL[x.f]; var f2 = x.f2 ? FL[x.f2] : null;
@@ -525,7 +526,7 @@ class Component extends DCLogic {
     var selRaw = null; raw.forEach(function (x) { if (x.id === st.sel) selRaw = x; });
     var selV = { name: '', age: '', height: '', pr: '', tags: [], days: '', hobby: '', good: '', hasGood: false, hasF2: false, f2Color: '#fff', fName: '', fShort: '', fLong: '', fColor: '#fff', isNew: false, photos: [], photoCount: 0, reviews: 0, hasReviews: false, sns: [], hasExtra: false, week: [] };
     if (selRaw) {
-      var sns = []; if (selRaw.ig) sns.push({ url: 'https://www.instagram.com/', label: 'Instagram', isIg: true, isX: false }); if (selRaw.x) sns.push({ url: 'https://x.com/', label: 'X', isIg: false, isX: true });
+      var sns = []; if (selRaw.ig) sns.push({ url: 'https://www.instagram.com/' + (typeof selRaw.ig === 'string' ? selRaw.ig + '/' : ''), label: 'Instagram', handle: typeof selRaw.ig === 'string' ? '@' + selRaw.ig : '', isIg: true, isX: false }); if (selRaw.x) sns.push({ url: 'https://x.com/', label: 'X', isIg: false, isX: true });
       var ph = []; for (var k = 1; k <= selRaw.photos; k++) ph.push({ no: k, bg: k % 2 ? '#E8DFD2' : '#EFE8DD', hasImg: !!(selRaw.imgs || selRaw.img), img: selRaw.imgs ? selRaw.imgs[k - 1] : (selRaw.img ? selRaw.img + k + '.jpg' : '') });
       var DOW = ['日', '月', '火', '水', '木', '金', '土']; var wk = []; var base = new Date();
       for (var d = 0; d < 10; d++) { var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d); var on = !selRaw.off && (selRaw.id.charCodeAt(0) + d * 2 + dt.getDay()) % 3 !== 0; var dw = dt.getDay(); var ci = (CALK[selRaw.id] && calReady) ? calDay(selRaw.id, dt) : null; var tt = null; if (CALK[selRaw.id]) { if (!calReady) { on = false; tt = '…'; } else if (!ci.on) { on = false; tt = '満席'; } else if (ci.full) { on = false; tt = '満席'; } else { on = true; tt = ci.start + '〜\n' + ci.end; } } 
