@@ -212,7 +212,7 @@ class Component extends DCLogic {
     if (calOk) CAST.forEach(function (c) { var k = CALK[c.id]; var sh = clip(blocks(k.shift), win); if (!sh.length) return;
       var fr = sub(sh, clip(blocks(k.book), win)); if (sel === 0) fr = fr.filter(function (f) { return f[1] > now + 30 * 60000; });
       var time = hm(sh[0][0], sd.getDate()) + '〜' + hm(sh[sh.length - 1][1], sd.getDate());
-      var status, stBg, stFg; if (fr.length) { status = sel === 0 && fr[0][0] <= now + 3600000 ? '今すぐOK' : 'ご予約受付中'; stBg = '#E8F1EA'; stFg = '#3E6B4A'; } else if (sel === 0 && sh[sh.length - 1][1] <= now + 30 * 60000) { status = '本日の受付終了'; stBg = '#EFE8DD'; stFg = '#6E5A43'; } else { status = '満予約'; stBg = '#F3E4E1'; stFg = '#9A4F45'; }
+      var status, stBg, stFg; if (fr.length) { status = sel === 0 && fr[0][0] <= now + 3600000 ? '今すぐOK' : 'ご予約受付中'; stBg = '#E8F1EA'; stFg = '#3E6B4A'; } else if (sel === 0 && sh[sh.length - 1][1] <= now + 30 * 60000) { status = '本日の受付終了'; stBg = '#EFE8DD'; stFg = '#6E5A43'; } else { status = '満席'; stBg = '#F3E4E1'; stFg = '#9A4F45'; }
       list.push({ name: c.name, age: c.age, img: c.img, isNew: c.isNew, href: 'cast.html#' + c.id, time: '出勤 ' + time, status: status, stBg: stBg, stFg: stFg }); });
     var label = sel === 0 ? '今日' : (sel === 1 ? '明日' : ''); var dtxt = (sd.getMonth() + 1) + '月' + sd.getDate() + '日（' + DW[sd.getDay()] + '）';
     return {

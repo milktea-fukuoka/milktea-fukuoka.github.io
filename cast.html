@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>セラピスト一覧｜福岡の女風 milk tea</title>
-<meta name="description" content="福岡の女性用風俗（女風）milk teaのセラピスト一覧。甘い・クール・聞き上手など、5つの“味”からタイプを選べます。2026年冬オープン。">
+<meta name="description" content="福岡の女性用風俗（女風）milk teaのセラピスト一覧。甘い・クール・聞き上手など、5つの“味”からタイプを選べます。2026年12月オープン。">
 <meta property="og:title" content="セラピスト一覧｜福岡の女風 milk tea">
-<meta property="og:description" content="福岡の女性用風俗（女風）milk teaのセラピスト一覧。甘い・クール・聞き上手など、5つの“味”からタイプを選べます。2026年冬オープン。">
+<meta property="og:description" content="福岡の女性用風俗（女風）milk teaのセラピスト一覧。甘い・クール・聞き上手など、5つの“味”からタイプを選べます。2026年12月オープン。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://milktea-fukuoka.com/cast.html">
 <meta property="og:image" content="https://milktea-fukuoka.com/images/ogp.png">
@@ -119,7 +119,7 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
         </button>
       </template>
     </div>
-    <p style="font-size: 13px; line-height: 1.8; color: #6E5A43">※写真はオープン前に公開します。</p>
+    <p style="font-size: 13px; line-height: 1.8; color: #6E5A43">※写真は準備ができ次第、順次公開します。</p>
   </section>
 
   <template data-if="{{hasSel}}">
@@ -150,7 +150,7 @@ a{color:#1F1D1B}a:hover{color:#6E5A43}
                 <div style="background: {{w.bg}}; border: 1px solid #E4DACB; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center">
                   <span style="font-size: 10px; color: {{w.dayColor}}">{{w.date}}</span>
                   <span style="font-size: 11px; font-weight: 500; color: {{w.dayColor}}">{{w.dow}}</span>
-                  <span style="font-size: 10px; line-height: 1.3; color: {{w.timeColor}}">{{w.time}}</span>
+                  <span style="font-size: 10px; line-height: 1.3; white-space: pre-line; color: {{w.timeColor}}">{{w.time}}</span>
                 </div>
               </template>
             </div>
@@ -259,7 +259,7 @@ class Component extends DCLogic {
     function cClip(bs, w) { return bs.map(function (b) { return [Math.max(+new Date(b.start), w[0]), Math.min(+new Date(b.end), w[1])]; }).filter(function (a) { return a[0] < a[1]; }).sort(function (a, b) { return a[0] - b[0]; }); }
     function cSub(sh, bk) { var out = []; sh.forEach(function (s) { var segs = [[s[0], s[1]]]; bk.forEach(function (b) { var nx = []; segs.forEach(function (g) { if (b[1] <= g[0] || b[0] >= g[1]) { nx.push(g); return; } if (b[0] > g[0]) nx.push([g[0], b[0]]); if (b[1] < g[1]) nx.push([b[1], g[1]]); }); segs = nx; }); out = out.concat(segs); }); return out; }
     function cHm(t) { var x = new Date(t); return cPad(x.getHours()) + ':' + cPad(x.getMinutes()); }
-    function calDay(id, dt) { var c = CALK[id]; var w = cWin(dt); var sh = cClip(cBlocks(c.shift), w); if (!sh.length) return { on: false, free: [] }; var fr = cSub(sh, cClip(cBlocks(c.book), w)); return { on: true, full: fr.length === 0, start: cHm(sh[0][0]), free: fr }; }
+    function calDay(id, dt) { var c = CALK[id]; var w = cWin(dt); var sh = cClip(cBlocks(c.shift), w); if (!sh.length) return { on: false, free: [] }; var fr = cSub(sh, cClip(cBlocks(c.book), w)); var ee = new Date(sh[sh.length - 1][1]); var eh = ee.getHours() + (ee.getDate() !== dt.getDate() ? 24 : 0); return { on: true, full: fr.length === 0, start: cHm(sh[0][0]), end: cPad(eh) + ':' + cPad(ee.getMinutes()), free: fr }; }
     function calToday(id) { var b0 = new Date(); if (b0.getHours() < 6) b0.setDate(b0.getDate() - 1); var y = b0.getFullYear(), m = b0.getMonth(), dd = b0.getDate(); var td = calDay(id, b0); var now = Date.now(); var fr = td.free.filter(function (f) { return f[1] > now + 30 * 60000; }); if (!fr.length) return { today: false, s: [] };
       function has(h1, h2) { var a = +new Date(y, m, dd, h1), b = +new Date(y, m, dd, h2); return fr.some(function (f) { return f[0] < b && f[1] > a && b > now; }); }
       var s = []; if (fr.some(function (f) { return f[0] <= now + 3600000; })) s.push('now'); if (has(17, 20)) s.push('eve'); if (has(20, 24)) s.push('night'); if (has(24, 26)) s.push('late'); return { today: true, s: s }; }
@@ -299,7 +299,7 @@ class Component extends DCLogic {
     if (sel) {
       var sns = []; if (sel.ig) sns.push({ url: 'https://www.instagram.com/', label: 'Instagram', isIg: true, isX: false }); if (sel.x) sns.push({ url: 'https://x.com/', label: 'X', isIg: false, isX: true });
       var DOW = ['日', '月', '火', '水', '木', '金', '土']; var wk = []; var base = new Date();
-      for (var d = 0; d < 10; d++) { var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d); var on = !sel.off && (parseInt(sel.id.slice(1), 10) + d * 2 + dt.getDay()) % 3 !== 0; var dw = dt.getDay(); var ci = (CALK[sel.id] && calReady) ? calDay(sel.id, dt) : null; var tt = null; if (CALK[sel.id]) { if (!calReady) { on = false; tt = '…'; } else if (!ci.on) { on = false; } else if (ci.full) { on = true; tt = '満予約'; } else { on = true; tt = ci.start + '〜'; } } 
+      for (var d = 0; d < 10; d++) { var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d); var on = !sel.off && (parseInt(sel.id.slice(1), 10) + d * 2 + dt.getDay()) % 3 !== 0; var dw = dt.getDay(); var ci = (CALK[sel.id] && calReady) ? calDay(sel.id, dt) : null; var tt = null; if (CALK[sel.id]) { if (!calReady) { on = false; tt = '…'; } else if (!ci.on) { on = false; tt = '満席'; } else if (ci.full) { on = false; tt = '満席'; } else { on = true; tt = ci.start + '〜\n' + ci.end; } } 
         wk.push({ date: (dt.getMonth() + 1) + '/' + dt.getDate(), dow: d === 0 ? '今日' : DOW[dw], time: tt ? tt : on ? ((parseInt(sel.id.slice(1), 10) + d) % 2 ? '19:00〜' : '20:30〜') : '—', bg: on ? '#FFFFFF' : 'transparent', timeColor: on ? '#1F1D1B' : '#BFB2A2', dayColor: dw === 0 ? '#B5533C' : (dw === 6 ? '#3E5C8A' : '#1F1D1B') }); }
       var ph = []; for (var k = 1; k <= sel.photos; k++) ph.push({ no: k, bg: k % 2 ? '#E8DFD2' : '#EFE8DD', hasImg: !!(sel.imgs || sel.img), img: sel.imgs ? sel.imgs[k - 1] : (sel.img ? sel.img + k + '.jpg' : '') });
       var F2 = sel.f2 ? FL[sel.f2] : null;
